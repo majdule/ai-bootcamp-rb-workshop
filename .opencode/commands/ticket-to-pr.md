@@ -3,7 +3,7 @@ description: Take a Track & Release ticket through plan -> implement -> test -> 
 ---
 Execute this workflow for ticket $ARGUMENTS:
 
-1. FETCH: Get the ticket via the trackrelease tools. If the trackrelease MCP server
+1. FETCH: Get the ticket via the trello tools. If the trello MCP server
    is unavailable or disabled, read tickets/$ARGUMENTS.md instead. Restate the goal,
    constraints, and acceptance criteria in your own words before doing anything else.
 2. PLAN: Write an implementation plan as a checklist. If the ticket is ambiguous or

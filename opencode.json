@@ -3,15 +3,31 @@
   "mcp": {
     "bosch-jira": {
       "type": "local",
-      "command": ["bosch-jira-mcp"],
+      "command": [
+        "bosch-jira-mcp"
+      ],
       "environment": {
         "JIRA_BASE_URL": "https://rb-tracker.bosch.com/tracker01",
         "JIRA_TOKEN": "{env:TR_TOKEN}"
       },
       "enabled": true
+    },
+    "trello": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@thadeu/trello-mcp"
+      ],
+      "environment": {
+        "TRELLO_API_KEY": "{env:TRELLO_API_KEY}",
+        "TRELLO_TOKEN": "{env:TRELLO_TOKEN}"
+      },
+      "enabled": true
     }
   },
   "permission": {
-    "bosch-jira_*": "ask"
+    "bosch-jira_*": "ask",
+    "trello_*": "ask"
   }
 }
