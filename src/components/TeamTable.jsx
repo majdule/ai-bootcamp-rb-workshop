@@ -1,7 +1,17 @@
 import React from 'react';
+import StatusBadge from './StatusBadge.jsx';
 import { formatDate } from '../utils/dates.js';
 
 export default function TeamTable({ items }) {
+  if (items.length === 0) {
+    return (
+      <div className="empty-state" role="status" aria-live="polite">
+        <p className="empty-state-message">No items match this filter.</p>
+        <p className="empty-state-hint">Try resetting the filter to "all".</p>
+      </div>
+    );
+  }
+
   return (
     <table>
       <thead>
@@ -18,7 +28,7 @@ export default function TeamTable({ items }) {
           <tr key={item.id}>
             <td>{item.team}</td>
             <td>{item.title}</td>
-            <td>{item.status}</td>
+            <td><StatusBadge status={item.status} /></td>
             <td>{item.storyPoints}</td>
             <td>{formatDate(item.updatedAt)}</td>
           </tr>
