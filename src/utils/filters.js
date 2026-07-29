@@ -1,3 +1,5 @@
+import { parseDate } from './dates.js';
+
 /**
  * Filter dashboard items by status.
  * NOTE: has no edge-case tests yet (empty input, unknown status, casing).
@@ -5,6 +7,26 @@
 export function filterByStatus(items, status) {
   if (status === 'all') return items;
   return items.filter((item) => item.status === status);
+}
+
+/**
+ * Sort items by their `updatedAt` date.
+ * @param {'asc' | 'desc'} direction - 'desc' = newest first, 'asc' = oldest first.
+ * Stable for items with equal dates.
+ */
+export function sortByUpdatedAt(items, direction = 'desc') {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const timeA = parseDate(a.item.updatedAt).getTime();
+      const timeB = parseDate(b.item.updatedAt).getTime();
+      const diff = Number.isNaN(timeA) || Number.isNaN(timeB) ? 0 : timeB - timeA;
+      if (diff !== 0) {
+        return direction === 'asc' ? -diff : diff;
+      }
+      return a.index - b.index;
+    })
+    .map(({ item }) => item);
 }
 
 /**

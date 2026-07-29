@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import StatusBadge from './StatusBadge.jsx';
 import { formatDate } from '../utils/dates.js';
+import { sortByUpdatedAt } from '../utils/filters.js';
 
 export default function TeamTable({ items }) {
+  const [sortDirection, setSortDirection] = useState('desc');
+
   if (items.length === 0) {
     return (
       <div className="empty-state" role="status" aria-live="polite">
@@ -12,6 +15,12 @@ export default function TeamTable({ items }) {
     );
   }
 
+  const sortedItems = sortByUpdatedAt(items, sortDirection);
+
+  const handleSortToggle = () => {
+    setSortDirection((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+  };
+
   return (
     <table>
       <thead>
@@ -20,11 +29,23 @@ export default function TeamTable({ items }) {
           <th>Item</th>
           <th>Status</th>
           <th>Story points</th>
-          <th>Last updated</th>
+          <th aria-sort={sortDirection === 'desc' ? 'descending' : 'ascending'}>
+            <button
+              type="button"
+              className="sort-button"
+              onClick={handleSortToggle}
+              aria-label={`Sort by last updated, ${sortDirection === 'desc' ? 'newest first' : 'oldest first'}`}
+            >
+              Last updated
+              <span aria-hidden="true" className="sort-indicator">
+                {sortDirection === 'desc' ? ' ▼' : ' ▲'}
+              </span>
+            </button>
+          </th>
         </tr>
       </thead>
       <tbody>
-        {items.map((item) => (
+        {sortedItems.map((item) => (
           <tr key={item.id}>
             <td>{item.team}</td>
             <td>{item.title}</td>
