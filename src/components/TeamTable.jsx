@@ -1,4 +1,5 @@
 import React from 'react';
+import StatusBadge from './StatusBadge.jsx';
 import { formatDate } from '../utils/dates.js';
 
 export default function TeamTable({ items }) {
@@ -18,7 +19,7 @@ export default function TeamTable({ items }) {
           <tr key={item.id}>
             <td>{item.team}</td>
             <td>{item.title}</td>
-            <td>{item.status}</td>
+            <td><StatusBadge status={item.status} /></td>
             <td>{item.storyPoints}</td>
             <td>{formatDate(item.updatedAt)}</td>
           </tr>
