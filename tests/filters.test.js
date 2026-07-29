@@ -15,6 +15,18 @@ describe('filterByStatus', () => {
   it('returns only matching items', () => {
     expect(filterByStatus(items, 'blocked').map((i) => i.id)).toEqual([2]);
   });
+
+  it('returns an empty array when given an empty input array', () => {
+    expect(filterByStatus([], 'blocked')).toEqual([]);
+  });
+
+  it('returns an empty array when no items match the status', () => {
+    expect(filterByStatus(items, 'cancelled')).toEqual([]);
+  });
+
+  it('is case-sensitive — "Blocked" does not match "blocked"', () => {
+    expect(filterByStatus(items, 'Blocked')).toEqual([]);
+  });
 });
 
 describe('filterRecentItems', () => {

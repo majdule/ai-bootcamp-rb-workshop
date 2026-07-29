@@ -16,5 +16,5 @@ export function filterRecentItems(items, days, now = new Date()) {
   cutoff.setDate(cutoff.getDate() - days);
   // BUG (intentional, for Exercise 1A): strict comparison excludes items
   // updated exactly `days` days ago. Should be >= to match the contract above.
-  return items.filter((item) => new Date(item.updatedAt) > cutoff);
+  return items.filter((item) => new Date(item.updatedAt) >= cutoff);
 }

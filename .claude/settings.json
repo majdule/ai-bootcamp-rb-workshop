@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": []
+  },
+  "mcpServers": {
+    "bosch-jira": {
+      "type": "stdio",
+      "command": "bosch-jira-mcp",
+      "env": {
+        "JIRA_BASE_URL": "https://rb-tracker.bosch.com/tracker01",
+        "JIRA_TOKEN": "${TR_TOKEN}"
+      }
+    },
+    "trello": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@thadeu/trello-mcp"],
+      "env": {
+        "TRELLO_API_KEY": "${TRELLO_API_KEY}",
+        "TRELLO_TOKEN": "${TRELLO_TOKEN}"
+      }
+    }
+  }
+}
