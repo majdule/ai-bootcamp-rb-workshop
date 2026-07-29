@@ -8,6 +8,22 @@ export function filterByStatus(items, status) {
 }
 
 /**
+ * Filter dashboard items by a free-text query.
+ * Matches case-insensitively against title, team, and status.
+ * An empty query returns all items unchanged.
+ */
+export function filterByQuery(items, query) {
+  if (!query || query.trim() === '') return items;
+  const normalized = query.toLowerCase();
+  return items.filter(
+    (item) =>
+      item.title.toLowerCase().includes(normalized) ||
+      item.team.toLowerCase().includes(normalized) ||
+      item.status.toLowerCase().includes(normalized)
+  );
+}
+
+/**
  * Return items updated within the last `days` days (inclusive).
  * An item updated exactly `days` days ago should be included.
  */
