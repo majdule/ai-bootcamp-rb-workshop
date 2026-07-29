@@ -3,6 +3,15 @@ import StatusBadge from './StatusBadge.jsx';
 import { formatDate } from '../utils/dates.js';
 
 export default function TeamTable({ items }) {
+  if (items.length === 0) {
+    return (
+      <div className="empty-state" role="status" aria-live="polite">
+        <p className="empty-state-message">No items match this filter.</p>
+        <p className="empty-state-hint">Try resetting the filter to "all".</p>
+      </div>
+    );
+  }
+
   return (
     <table>
       <thead>

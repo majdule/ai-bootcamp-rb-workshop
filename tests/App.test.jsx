@@ -29,7 +29,7 @@ describe('App', () => {
     fireEvent.change(screen.getByPlaceholderText('Search items...'), { target: { value: 'Phoenix' } });
     fireEvent.click(screen.getByLabelText('Updated in last 30 days'));
 
-    expect(screen.getAllByRole('row').length).toBeLessThan(rowsBefore);
+    expect(screen.getByText('No items match this filter.')).toBeDefined();
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
 
