@@ -1,23 +1,34 @@
 import React, { useMemo, useState } from 'react';
 import metrics from '../api/fixtures/metrics.json';
 import StatusFilter from './components/StatusFilter.jsx';
+import SearchBar from './components/SearchBar.jsx';
+import ResetButton from './components/ResetButton.jsx';
 import TeamTable from './components/TeamTable.jsx';
 import MetricsChart from './components/MetricsChart.jsx';
-import { filterByStatus, filterRecentItems } from './utils/filters.js';
+import SummaryCard from './components/SummaryCard.jsx';
+import { filterByStatus, filterByQuery, filterRecentItems } from './utils/filters.js';
 
 const STATUSES = ['all', 'on-track', 'at-risk', 'blocked', 'done'];
 
 export default function App() {
   const [status, setStatus] = useState('all');
+  const [query, setQuery] = useState('');
   const [recentOnly, setRecentOnly] = useState(false);
+
+  const handleReset = () => {
+    setStatus('all');
+    setQuery('');
+    setRecentOnly(false);
+  };
 
   const visible = useMemo(() => {
     let items = filterByStatus(metrics.items, status);
+    items = filterByQuery(items, query);
     if (recentOnly) {
       items = filterRecentItems(items, 30);
     }
     return items;
-  }, [status, recentOnly]);
+  }, [status, query, recentOnly]);
 
   const chartData = useMemo(() => {
     const byTeam = {};
@@ -34,6 +45,7 @@ export default function App() {
 
       <section className="controls">
         <StatusFilter statuses={STATUSES} value={status} onChange={setStatus} />
+        <SearchBar value={query} onChange={setQuery} />
         <label className="recent-toggle">
           <input
             type="checkbox"
@@ -42,8 +54,10 @@ export default function App() {
           />
           Updated in last 30 days
         </label>
+        <ResetButton onReset={handleReset} />
       </section>
 
+      <SummaryCard items={visible} />
       <MetricsChart data={chartData} />
       <TeamTable items={visible} />
     </main>
