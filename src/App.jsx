@@ -5,6 +5,7 @@ import SearchBar from './components/SearchBar.jsx';
 import ResetButton from './components/ResetButton.jsx';
 import TeamTable from './components/TeamTable.jsx';
 import MetricsChart from './components/MetricsChart.jsx';
+import SummaryCard from './components/SummaryCard.jsx';
 import { filterByStatus, filterByQuery, filterRecentItems } from './utils/filters.js';
 
 const STATUSES = ['all', 'on-track', 'at-risk', 'blocked', 'done'];
@@ -56,6 +57,7 @@ export default function App() {
         <ResetButton onReset={handleReset} />
       </section>
 
+      <SummaryCard items={visible} />
       <MetricsChart data={chartData} />
       <TeamTable items={visible} />
     </main>
